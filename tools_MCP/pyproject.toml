@@ -1,0 +1,8 @@
+[tool.mypy]
+python_version = "3.11"
+warn_unused_ignores = true
+strict = false
+mypy_path = "tools_MCP"
+[[tool.mypy.overrides]]
+module = ["torchvision", "torchvision.*", "pulp", "sklearn.*", "torchstain", "higher", "joblib", "skopt", "skopt.*"]
+ignore_missing_imports = true

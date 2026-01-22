@@ -1,0 +1,98 @@
+{
+    "validator": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "title": "Instancia de texto (hilos y contenido crudo)",
+        "additionalProperties": false,
+        "properties": {
+          "_id": {
+            "bsonType": "objectId",
+            "description": "Identificador interno de MongoDB."
+          },
+          "id_texto": {
+            "bsonType": "string",
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "description": "ID alfanumérico interno del texto."
+          },
+          "id_hilo_principal": {
+            "bsonType": "string",
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "description": "ID alfanumérico del hilo principal."
+          },
+          "id_hilo_secundario": {
+            "bsonType": "string",
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "description": "ID alfanumérico del hilo secundario (conversación dentro de una noticia)."
+          },
+          "id_anterior": {
+            "bsonType": "string",
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "description": "ID del texto previo (padre) en Mongo."
+          },
+          "id_origen": {
+            "bsonType": "string",
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "description": "ID del texto original en la fuente (p.ej. ID de Disqus, tweet_id, etc.)."
+          },
+          "fuente_datos": {
+            "bsonType": "string",
+            "minLength": 1,
+            "description": "Fuente de datos o corpus (disqus, twitter, etc.)."
+          },
+          "foro": {
+            "bsonType": "string",
+            "minLength": 1,
+            "description": "Nombre del foro, red social o medio."
+          },
+          "tipo_texto": {
+            "bsonType": "string",
+            "enum": [
+              "tweet",
+              "Titular",
+              "parrafo de noticia",
+              "comentario",
+              "otro"
+            ],
+            "description": "Tipo de texto."
+          },
+          "fecha": {
+            "bsonType": "string",
+            "description": "Fecha en formato ISO sin Z ni timezone (YYYY-MM-DDTHH:mm:ss)."
+          },
+          "texto": {
+            "bsonType": "string",
+            "minLength": 1,
+            "description": "Contenido textual (ya anonimizado si procede)."
+          },
+          "autor": {
+            "bsonType": "string",
+            "minLength": 1,
+            "description": "Nombre o identificador (anonimizado) del autor del texto."
+          },
+          "idioma": {
+            "bsonType": "string",
+            "enum": ["es", "cat", "eus", "gal"],
+            "description": "Lengua o variedad dialectal."
+          },
+          "metodo_extraccion": {
+            "bsonType": "string",
+            "minLength": 1,
+            "description": "Método de extracción (API, scraper, otro)."
+          },
+          "url": {
+            "bsonType": "string",
+            "minLength": 1,
+            "description": "Enlace al contenido original."
+          }
+        }
+      }
+    },
+    "validationLevel": "strict",
+    "validationAction": "error"
+  }
+  

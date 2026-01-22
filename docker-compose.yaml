@@ -1,0 +1,83 @@
+name: mcp-stack
+
+x-common-env: &common-env
+  OLLAMA_BASE_URL: http://127.0.0.1:11434
+  MODEL_ID: deepseek-r1:8b
+  PYTHONPATH: /app
+
+services:
+  # MongoDB (persistente)
+  mongo:
+    image: mongo:4.4
+    network_mode: "host"
+    restart: unless-stopped
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - 'mongo --quiet --eval "db.runCommand({ ping: 1 }).ok" | grep 1 >/dev/null || exit 1'
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+
+  # Anonymizer (8009)
+  anonymizer:
+    build:
+      context: ./tools_MCP/anonymizer
+      dockerfile: Dockerfile
+    network_mode: "host"
+    env_file:
+      - tools_MCP/anonymizer/.env
+    environment:
+      <<: *common-env
+      PORT: "8009"
+    working_dir: /app/anonymizer
+    command: ["uv", "run", "python", "-m", "anonymizer.main"]
+    restart: unless-stopped
+
+  # Disqus (8007)
+  disqus:
+    build:
+      context: ./tools_MCP/disqus
+      dockerfile: Dockerfile
+    network_mode: "host"
+    env_file:
+      - tools_MCP/disqus/.env
+    environment:
+      <<: *common-env
+      PORT: "8007"
+    working_dir: /app/disqus
+    command: ["uv", "run", "python", "-m", "disqus.main"]
+    restart: unless-stopped
+
+  # Pipeline (batch): ejecuta client.py y termina
+  pipeline:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    network_mode: "host"
+    env_file:
+      - .env
+    environment:
+      <<: *common-env
+      DISQUS_URL: "http://127.0.0.1:8007/sse"
+      ANON_URL: "http://127.0.0.1:8009/sse"
+      MONGO_URI: "mongodb://127.0.0.1:27017"
+      PYTHONPATH: /app
+    working_dir: /app
+    command: ["python", "-u", "client.py"]
+    restart: "no"
+    volumes:
+      - ./runs:/app/runs
+    depends_on:
+      mongo:
+        condition: service_healthy
+      disqus:
+        condition: service_started
+      anonymizer:
+        condition: service_started
+
+volumes:
+  mongo_data:

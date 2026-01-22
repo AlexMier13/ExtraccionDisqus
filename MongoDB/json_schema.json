@@ -1,0 +1,207 @@
+{
+    "validator": {
+        "$jsonSchema": {
+            "bsonType": "object",
+            "title": "Instancia de anotación (esquema basado en VariablesEtiquetado)",
+            "additionalProperties": false,
+            "properties": {
+                "_id": {
+                    "bsonType": "objectId",
+                    "description": "Identificador interno de MongoDB."
+                  },
+                "id_texto": {
+                    "bsonType": "string",
+                    "minLength": 1,
+                    "pattern": "^[A-Za-z0-9_-]+$",
+                    "description": "ID alfanumérico."
+                },
+                "id_hilo_principal": {
+                    "bsonType": "string",
+                    "minLength": 1,
+                    "pattern": "^[A-Za-z0-9_-]+$",
+                    "description": "ID alfanumérico."
+                },
+                "id_hilo_secundario": {
+                    "bsonType": "string",
+                    "minLength": 1,
+                    "pattern": "^[A-Za-z0-9_-]+$",
+                    "description": "ID alfanumérico."
+                },
+                "id_anterior": {
+                    "bsonType": "string",
+                    "minLength": 1,
+                    "pattern": "^[A-Za-z0-9_-]+$",
+                    "description": "ID del texto previo (padre)."
+                },
+                "id_origen": {
+                    "bsonType": "string",
+                    "minLength": 1,
+                    "pattern": "^[A-Za-z0-9_-]+$",
+                    "description": "ID del texto original en caso de retweet, cita o similar."
+                },
+                "fuente_datos": {
+                    "bsonType": "string",
+                    "minLength": 1,
+                    "description": "Fuente de datos o corpus."
+                },
+                "foro": {
+                    "bsonType": "string",
+                    "minLength": 1,
+                    "description": "Nombre del foro, red social o medio."
+                },
+                "tipo_texto": {
+                    "bsonType": "string",
+                    "enum": [
+                        "tweet",
+                        "Titular",
+                        "parrafo de noticia",
+                        "comentario",
+                        "otro"
+                    ],
+                    "description": "Tipo de texto."
+                },
+                "fecha": {
+                    "bsonType": "string",
+                    "description": "Fecha en formato ISO sin Z ni timezone (YYYY-MM-DDTHH:mm:ss)"
+                },
+                "texto": {
+                    "bsonType": "string",
+                    "minLength": 1,
+                    "description": "Contenido textual original."
+                },
+                "autor": {
+                    "bsonType": "string",
+                    "minLength": 1,
+                    "description": "Nombre o identificador del autor del texto."
+                },
+                "idioma": {
+                    "bsonType": "string",
+                    "enum": ["es", "cat", "eus", "gal"],
+                    "description": "Lengua o variedad dialectal."
+                },
+                "entidad_objetivo": {
+                    "bsonType": "string",
+                    "minLength": 1,
+                    "description": "Nombre o identificador del activo analizado."
+                },
+                "tipo_entidad": {
+                    "bsonType": "string",
+                    "enum": [
+                        "persona",
+                        "empresa",
+                        "producto",
+                        "marca",
+                        "institución",
+                        "partido político",
+                        "otro"
+                    ],
+                    "description": "Tipo de entidad objetivo."
+                },
+                "sentimiento": {
+                    "bsonType": "string",
+                    "enum": ["positivo", "negativo", "neutro"],
+                    "description": "Valoración global del texto."
+                },
+                "literalidad": {
+                    "bsonType": "bool",
+                    "description": "Indica si el mensaje debe interpretarse de forma literal."
+                },
+                "tipo_no_literalidad": {
+                    "bsonType": "string",
+                    "enum": [
+                        "ironía",
+                        "sarcasmo",
+                        "metáfora",
+                        "hipérbole",
+                        "pregunta retórica",
+                        "otro"
+                    ],
+                    "description": "Tipo de recurso retórico cuando el texto no es literal."
+                },
+                "emocion": {
+                    "bsonType": "string",
+                    "enum": [
+                        "alegría",
+                        "tristeza",
+                        "ira",
+                        "miedo",
+                        "asco",
+                        "sorpresa",
+                        "otro"
+                    ],
+                    "description": "Emoción predominante."
+                },
+                "tema": {
+                    "bsonType": "string",
+                    "enum": [
+                        "política",
+                        "economía",
+                        "sociedad",
+                        "cultura",
+                        "deporte",
+                        "tecnología",
+                        "medioambiente",
+                        "otro"
+                    ],
+                    "description": "Dominio temático del texto."
+                },
+                "ofensivo": {
+                    "bsonType": "bool",
+                    "description": "Indica la presencia de lenguaje ofensivo/toxicidad."
+                },
+                "tipo_ofensa": {
+                    "bsonType": "string",
+                    "enum": [
+                        "xenofobia",
+                        "LGTBIfobia",
+                        "sexismo",
+                        "lenguaje agresivo",
+                        "otro"
+                    ],
+                    "description": "Motivo principal de la ofensa."
+                },
+                "plataforma": {
+                    "bsonType": "string",
+                    "minLength": 1,
+                    "description": "Medio o plataforma de origen."
+                },
+                "metodo_extraccion": {
+                    "bsonType": "string",
+                    "minLength": 1,
+                    "description": "Metodo de extracción (API, scraper, otro)."
+                },
+                "url": {
+                    "bsonType": "string",
+                    "minLength": 1,
+                    "description": "Enlace al contenido original"
+                },
+                "fecha_hora": {
+                    "bsonType": "date",
+                    "description": "Fecha y hora de publicación en formato ISO 8601 (YYYY-MM-DDThh:mm:ssZ)."
+                },
+                "anotador": {
+                    "bsonType": "string",
+                    "minLength": 1,
+                    "pattern": "^[A-Za-z0-9_-]+$",
+                    "description": "Identificador del etiquetador."
+                },
+                "notas": {
+                    "bsonType": "string",
+                    "description": "Campo de observaciones cualitativas."
+                },
+                "contexto_siguiente": {
+                    "bsonType": "array",
+                    "uniqueItems": true,
+                    "items": {
+                        "bsonType": "string",
+                        "minLength": 1,
+                        "pattern": "^[A-Za-z0-9_-]+$"
+                    },
+                    "description": "IDs de los textos posteriores (hijos)."
+                }
+            }
+        }
+    },
+    "validationLevel": "strict",
+    "validationAction": "error"
+}

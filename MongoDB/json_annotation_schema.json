@@ -1,0 +1,129 @@
+{
+    "validator": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "title": "Instancia de anotación sobre un texto",
+        "additionalProperties": false,
+        "properties": {
+          "_id": {
+            "bsonType": "objectId",
+            "description": "Identificador interno de MongoDB."
+          },
+          "id_anotacion": {
+            "bsonType": "string",
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "description": "ID alfanumérico legible de la anotación (opcional)."
+          },
+          "id_texto": {
+            "bsonType": "string",
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "description": "ID del texto anotado (referencia a textos.id_texto)."
+          },
+          "anotador": {
+            "bsonType": "string",
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "description": "Identificador del etiquetador."
+          },
+          "fecha_anotacion": {
+            "bsonType": "date",
+            "description": "Fecha y hora en la que se realizó la anotación."
+          },
+          "entidad_objetivo": {
+            "bsonType": "string",
+            "minLength": 1,
+            "description": "Nombre o identificador del activo analizado (persona, partido, marca...)."
+          },
+          "tipo_entidad": {
+            "bsonType": "string",
+            "enum": [
+              "persona",
+              "empresa",
+              "producto",
+              "marca",
+              "institución",
+              "partido político",
+              "otro"
+            ],
+            "description": "Tipo de entidad objetivo."
+          },
+          "sentimiento": {
+            "bsonType": "string",
+            "enum": ["positivo", "negativo", "neutro"],
+            "description": "Valoración global del texto respecto a la entidad objetivo."
+          },
+          "literalidad": {
+            "bsonType": "bool",
+            "description": "Indica si el mensaje debe interpretarse de forma literal."
+          },
+          "tipo_no_literalidad": {
+            "bsonType": "string",
+            "enum": [
+              "ironía",
+              "sarcasmo",
+              "metáfora",
+              "hipérbole",
+              "pregunta retórica",
+              "otro"
+            ],
+            "description": "Tipo de recurso retórico cuando el texto no es literal."
+          },
+          "emocion": {
+            "bsonType": "string",
+            "enum": [
+              "alegría",
+              "tristeza",
+              "ira",
+              "miedo",
+              "asco",
+              "sorpresa",
+              "otro"
+            ],
+            "description": "Emoción predominante en el texto."
+          },
+          "tema": {
+            "bsonType": "string",
+            "enum": [
+              "política",
+              "economía",
+              "sociedad",
+              "cultura",
+              "deporte",
+              "tecnología",
+              "medioambiente",
+              "otro"
+            ],
+            "description": "Dominio temático del texto respecto a la anotación."
+          },
+          "ofensivo": {
+            "bsonType": "bool",
+            "description": "Indica la presencia de lenguaje ofensivo/toxicidad."
+          },
+          "tipo_ofensa": {
+            "bsonType": "string",
+            "enum": [
+              "xenofobia",
+              "LGTBIfobia",
+              "sexismo",
+              "lenguaje agresivo",
+              "otro"
+            ],
+            "description": "Motivo principal de la ofensa."
+          },
+          "notas": {
+            "bsonType": "string",
+            "description": "Campo de observaciones cualitativas del anotador."
+          }
+        },
+        "required": [
+          "id_texto",
+          "anotador"
+        ]
+      }
+    },
+    "validationLevel": "strict",
+    "validationAction": "error"
+  }
+  
